@@ -17,6 +17,9 @@ fixtures.beforeEach(async ({ page }) => {
 });
 
 fixtures.afterEach(async ({ page }) => {
-  await page.locator("#react-burger-menu-btn").click();
-  await page.getByTestId("reset-sidebar-link").click();
+  const menuButton = page.locator("#react-burger-menu-btn");
+  if (await menuButton.isVisible()) {
+    await menuButton.click();
+    await page.getByTestId("reset-sidebar-link").click();
+  }
 });
