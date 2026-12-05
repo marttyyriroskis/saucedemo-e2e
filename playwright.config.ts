@@ -10,7 +10,7 @@ export default defineConfig({
   reporter: "list",
   use: {
     baseURL: "https://www.saucedemo.com",
-    headless: true,
+    headless: false,
     trace: "retain-on-failure",
   },
 
