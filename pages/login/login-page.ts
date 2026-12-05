@@ -9,12 +9,10 @@ export class LoginPage implements LoginPageInterface {
   private readonly usernameInput: Locator;
 
   constructor(private readonly page: Page) {
-    this.inventoryContainer = this.page.locator(
-      '[data-test="inventory-container"]',
-    );
-    this.loginButton = this.page.locator('[data-test="login-button"]');
-    this.passwordInput = this.page.locator('[data-test="password"]');
-    this.usernameInput = this.page.locator('[data-test="username"]');
+    this.inventoryContainer = this.page.getByTestId("inventory-container");
+    this.loginButton = this.page.getByTestId("login-button");
+    this.passwordInput = this.page.getByTestId("password");
+    this.usernameInput = this.page.getByTestId("username");
   }
 
   async login(

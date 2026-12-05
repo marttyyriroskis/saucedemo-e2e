@@ -11,6 +11,7 @@ export default defineConfig({
   use: {
     baseURL: "https://www.saucedemo.com",
     headless: false,
+    testIdAttribute: "data-test",
     trace: "retain-on-failure",
   },
 
