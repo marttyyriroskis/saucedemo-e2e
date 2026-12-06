@@ -27,6 +27,7 @@ export class InventoryPage implements InventoryPageInterface {
     await this.addToCartButton.click();
     await this.shoppingCartLink.click();
 
+    // TODO: Assert item name remains the same
     const checkoutPrice = await this.itemPrice.textContent();
     expect(originalPrice).toEqual(checkoutPrice);
 
