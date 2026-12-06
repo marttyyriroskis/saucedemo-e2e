@@ -1,3 +1,5 @@
+import { Credentials } from "../../domain/models/credentials";
+
 export interface LoginPageInterface {
-  login(username?: string, password?: string): Promise<void>;
+  login(credentials: Credentials): Promise<void>;
 }
