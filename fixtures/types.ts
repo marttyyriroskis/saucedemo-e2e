@@ -1,9 +1,9 @@
-import { CheckoutPageInterface } from "../pages/checkout/checkout-page.interface";
-import { InventoryPageInterface } from "../pages/inventory/inventory-page.interface";
-import { LoginPageInterface } from "../pages/login/login-page.interface";
+import { CheckoutFlowInterface } from "../flows/checkout/checkout-flow.interface";
+import { InventoryFlowInterface } from "../flows/inventory/inventory-flow.interface";
+import { LoginFlowInterface } from "../flows/login/login-flow.interface";
 
-export type PageFixtures = {
-  checkoutPage: CheckoutPageInterface;
-  inventoryPage: InventoryPageInterface;
-  loginPage: LoginPageInterface;
+export type FlowFixtures = {
+  checkoutFlow: CheckoutFlowInterface;
+  inventoryFlow: InventoryFlowInterface;
+  loginFlow: LoginFlowInterface;
 };

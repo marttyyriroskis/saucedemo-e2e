@@ -3,11 +3,11 @@ import { standardUser } from "../domain/test-objects/test-user";
 import { fixtures as test } from "../fixtures/fixtures";
 
 test("User can place order", async ({
-  checkoutPage,
-  inventoryPage,
-  loginPage,
+  checkoutFlow,
+  inventoryFlow,
+  loginFlow,
 }) => {
-  await loginPage.login(standardCredentials);
-  await inventoryPage.addFirstItemToCart();
-  await checkoutPage.placeOrder(standardUser);
+  await loginFlow.login(standardCredentials);
+  await inventoryFlow.addFirstItemToCart();
+  await checkoutFlow.placeOrder(standardUser);
 });

@@ -1,9 +1,8 @@
 import { Page, Locator, expect } from "@playwright/test";
-import { LoginPageInterface } from "./login-page.interface";
-import { Constants } from "../../common/constants";
+import { LoginFlowInterface } from "./login-flow.interface";
 import { Credentials } from "../../domain/models/credentials";
 
-export class LoginPage implements LoginPageInterface {
+export class LoginFlow implements LoginFlowInterface {
   private readonly inventoryContainer: Locator;
   private readonly loginButton: Locator;
   private readonly passwordInput: Locator;
@@ -19,9 +18,13 @@ export class LoginPage implements LoginPageInterface {
   async login(credentials: Credentials): Promise<void> {
     await this.usernameInput.fill(credentials.username);
     await this.passwordInput.fill(credentials.password);
+
     await this.loginButton.click();
 
-    await expect(this.page).toHaveURL(`${Constants.BASE_URL}/inventory.html`);
+    await expect(this.page).toHaveURL(
+      `https://www.saucedemo.com/inventory.html`,
+    );
+
     await expect(this.inventoryContainer).toBeVisible();
   }
 }
