@@ -1,18 +1,18 @@
 import { test as base } from "@playwright/test";
-import { LoginPage } from "../pages/login/login-page";
-import { PageFixtures } from "./types";
-import { InventoryPage } from "../pages/inventory/inventory-page";
-import { CheckoutPage } from "../pages/checkout/checkout-page";
+import { LoginFlow } from "../flows/login/login-flow";
+import { FlowFixtures } from "./types";
+import { InventoryFlow } from "../flows/inventory/inventory-flow";
+import { CheckoutFlow } from "../flows/checkout/checkout-flow";
 
-export const fixtures = base.extend<PageFixtures>({
-  checkoutPage: async ({ page }, use) => {
-    await use(new CheckoutPage(page));
+export const fixtures = base.extend<FlowFixtures>({
+  checkoutFlow: async ({ page }, use) => {
+    await use(new CheckoutFlow(page));
   },
-  inventoryPage: async ({ page }, use) => {
-    await use(new InventoryPage(page));
+  inventoryFlow: async ({ page }, use) => {
+    await use(new InventoryFlow(page));
   },
-  loginPage: async ({ page }, use) => {
-    await use(new LoginPage(page));
+  loginFlow: async ({ page }, use) => {
+    await use(new LoginFlow(page));
   },
 });
 
