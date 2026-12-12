@@ -1,6 +1,6 @@
 import { expect, Locator, Page } from "@playwright/test";
 import { InventoryFlowInterface } from "./inventory-flow.interface";
-import { CartPage } from "../../pages/checkout/cart-page";
+import { CartPage } from "../../pages/cart-page";
 import { Links } from "../../components/links";
 
 export class InventoryFlow implements InventoryFlowInterface {

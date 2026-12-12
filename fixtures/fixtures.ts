@@ -1,4 +1,4 @@
-import { test as base } from "@playwright/test";
+import { test as base, expect } from "@playwright/test";
 import { FlowFixtures } from "./types";
 import { CheckoutFlow } from "../ui/flows/checkout/checkout-flow";
 import { LoginFlow } from "../ui/flows/login/login-flow";
@@ -17,7 +17,7 @@ export const fixtures = base.extend<FlowFixtures>({
 });
 
 fixtures.beforeEach(async ({ page }) => {
-  await page.goto("");
+  await Promise.all([expect(page).toHaveURL(/saucedemo.com/), page.goto("")]);
 });
 
 fixtures.afterEach(async ({ page }) => {
