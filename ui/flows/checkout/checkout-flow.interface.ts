@@ -1,6 +1,7 @@
-import { User } from "../../domain/models/user";
+import { User } from "../../../domain/models/user";
 
 export interface CheckoutFlowInterface {
+  cancelOrder(user: User): Promise<void>;
   placeOrder(user: User): Promise<void>;
 
   /**

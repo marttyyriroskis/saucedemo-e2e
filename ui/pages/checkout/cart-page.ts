@@ -1,6 +1,6 @@
 import { expect, Locator, Page } from "@playwright/test";
 
-export class CheckoutPage {
+export class CartPage {
   private readonly itemPrice: Locator;
   private readonly itemQuantity: Locator;
 
@@ -17,7 +17,11 @@ export class CheckoutPage {
   async validateCartContents(expectedPrice: string | null): Promise<void> {
     // TODO: Assert item name remains the same
     const price = await this.itemPrice.textContent();
-    expect(expectedPrice).toEqual(price);
+    const normalizedExpectedPrice = expectedPrice
+      ?.replace("Item total:", "")
+      .trim();
+
+    expect(price).toEqual(normalizedExpectedPrice);
 
     const quantity = await this.itemQuantity.textContent();
     expect(quantity).toEqual("1");
