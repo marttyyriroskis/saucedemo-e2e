@@ -1,6 +1,7 @@
 import { Page, Locator, expect } from "@playwright/test";
 import { LoginFlowInterface } from "./login-flow.interface";
 import { Credentials } from "../../domain/models/credentials";
+import { LoginError } from "../../domain/enums/enums";
 
 export class LoginFlow implements LoginFlowInterface {
   private readonly errorMessage: Locator;
@@ -17,17 +18,16 @@ export class LoginFlow implements LoginFlowInterface {
     this.usernameInput = this.page.getByTestId("username");
   }
 
-  async attemptLogin(badCredentials: Credentials): Promise<void> {
+  async attemptLogin(
+    badCredentials: Credentials,
+    expectedError: LoginError,
+  ): Promise<void> {
     await this.usernameInput.fill(badCredentials.username);
     await this.passwordInput.fill(badCredentials.password);
 
     await this.loginButton.click();
 
-    await expect(
-      this.errorMessage.getByText(
-        "Epic sadface: Sorry, this user has been locked out.",
-      ),
-    ).toBeVisible();
+    await expect(this.errorMessage.getByText(expectedError)).toBeVisible();
   }
 
   async login(credentials: Credentials): Promise<void> {
