@@ -14,7 +14,7 @@ export class Buttons {
   private readonly removeItemButton: Locator;
 
   constructor(private readonly page: Page) {
-    this.addToCartButton = this.page.getByTestId("add-to-cart");
+    this.addToCartButton = this.page.getByTestId(/^add-to-cart-/).first();
     this.backToProductsButton = this.page.getByTestId("back-to-products");
     this.cancelButton = this.page.getByTestId("cancel");
     this.checkoutButton = this.page.getByTestId("checkout");
