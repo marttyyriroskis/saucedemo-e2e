@@ -22,6 +22,11 @@ export enum Label {
   TOTAL = "total-label",
 }
 
+export enum Link {
+  FIRST_ITEM = "first-item-link",
+  SHOPPING_CART = "shopping-cart-link",
+}
+
 export enum LoginError {
   LOCKED_OUT = "Epic sadface: Sorry, this user has been locked out.",
 }

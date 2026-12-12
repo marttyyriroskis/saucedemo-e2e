@@ -1,6 +1,6 @@
 import { expect, Page } from "@playwright/test";
 import { InputFields } from "../components/input-fields";
-import { Button, InputField, Label } from "../../domain/enums/enums";
+import { Button, InputField, Label, Link } from "../../domain/enums/enums";
 import { User } from "../../domain/models/user";
 import { Buttons } from "../components/buttons";
 import { Links } from "../components/links";
@@ -25,9 +25,8 @@ export class CheckoutPage {
 
   async cancelOrder(): Promise<void> {
     await this.buttons.click(Button.CANCEL);
-    expect.soft(await this.buttons.isVisible(Button.REMOVE_ITEM)).toBeTruthy();
-
-    await this.links.navigateToShoppingCart();
+    await this.buttons.expectIsVisible(Button.REMOVE_ITEM);
+    await this.links.click(Link.SHOPPING_CART);
   }
 
   async fillCheckoutInformation(user: User): Promise<void> {

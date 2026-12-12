@@ -1,4 +1,4 @@
-import { Locator, Page } from "@playwright/test";
+import { expect, Locator, Page } from "@playwright/test";
 import { Button } from "../../domain/enums/enums";
 
 export class Buttons {
@@ -56,26 +56,35 @@ export class Buttons {
     }
   }
 
-  async isVisible(button: Button): Promise<boolean> {
+  async expectIsVisible(button: Button): Promise<boolean> {
     switch (button) {
       case Button.ADD_TO_CART:
-        return await this.addToCartButton.isVisible();
+        await expect(this.addToCartButton).toBeVisible();
+        return true;
       case Button.BACK_TO_PRODUCTS:
-        return await this.backToProductsButton.isVisible();
+        await expect(this.backToProductsButton).toBeVisible();
+        return true;
       case Button.CANCEL:
-        return await this.cancelButton.isVisible();
+        await expect(this.cancelButton).toBeVisible();
+        return true;
       case Button.CHECKOUT:
-        return await this.checkoutButton.isVisible();
+        await expect(this.checkoutButton).toBeVisible();
+        return true;
       case Button.CONTINUE:
-        return await this.continueButton.isVisible();
+        await expect(this.continueButton).toBeVisible();
+        return true;
       case Button.CONTINUE_SHOPPING:
-        return await this.continueShoppingButton.isVisible();
+        await expect(this.continueShoppingButton).toBeVisible();
+        return true;
       case Button.FINISH:
-        return await this.finishButton.isVisible();
+        await expect(this.finishButton).toBeVisible();
+        return true;
       case Button.GENERATE_PDF_ORDER:
-        return await this.generatePdfOrderButton.isVisible();
+        await expect(this.generatePdfOrderButton).toBeVisible();
+        return true;
       case Button.REMOVE_ITEM:
-        return await this.removeItemButton.isVisible();
+        await expect(this.removeItemButton).toBeVisible();
+        return true;
     }
   }
 }

@@ -22,7 +22,7 @@ export class CartPage {
 
   async getCartContents(): Promise<string> {
     // TODO: Fetch item name
-    const price = await this.itemPrice.textContent();
+    const price = await this.itemPrice.first().textContent();
 
     if (price === null) {
       throw new Error("Cart is empty");

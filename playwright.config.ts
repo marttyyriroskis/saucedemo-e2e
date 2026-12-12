@@ -15,21 +15,10 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
 
-  // TODO: Clean these up, let's go with Chromium only
   projects: [
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
-    },
-
-    {
-      name: "firefox",
-      use: { ...devices["Desktop Firefox"] },
-    },
-
-    {
-      name: "webkit",
-      use: { ...devices["Desktop Safari"] },
     },
   ],
 });

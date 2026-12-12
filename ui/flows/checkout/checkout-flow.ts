@@ -26,8 +26,4 @@ export class CheckoutFlow implements CheckoutFlowInterface {
 
     return this.checkoutPage.placeOrderAndDownloadReceipt();
   }
-
-  async removeFirstItemFromCart(): Promise<void> {
-    await this.cartPage.removeFirstItemFromCart();
-  }
 }

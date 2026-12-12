@@ -2,14 +2,14 @@ import { test as base, expect } from "@playwright/test";
 import { FlowFixtures } from "./types";
 import { CheckoutFlow } from "../ui/flows/checkout/checkout-flow";
 import { LoginFlow } from "../ui/flows/login/login-flow";
-import { InventoryFlow } from "../ui/flows/inventory/inventory-flow";
+import { CartFlow } from "../ui/flows/cart/cart-flow";
 
 export const fixtures = base.extend<FlowFixtures>({
   checkoutFlow: async ({ page }, use) => {
     await use(new CheckoutFlow(page));
   },
-  inventoryFlow: async ({ page }, use) => {
-    await use(new InventoryFlow(page));
+  cartFlow: async ({ page }, use) => {
+    await use(new CartFlow(page));
   },
   loginFlow: async ({ page }, use) => {
     await use(new LoginFlow(page));
