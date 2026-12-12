@@ -1,9 +1,9 @@
-import { CheckoutFlowInterface } from "../flows/checkout/checkout-flow.interface";
-import { InventoryFlowInterface } from "../flows/inventory/inventory-flow.interface";
-import { LoginFlowInterface } from "../flows/login/login-flow.interface";
+import { CheckoutFlowInterface } from "../ui/flows/checkout/checkout-flow.interface";
+import { CartFlowInterface } from "../ui/flows/cart/cart-flow.interface";
+import { LoginFlowInterface } from "../ui/flows/login/login-flow.interface";
 
 export type FlowFixtures = {
   checkoutFlow: CheckoutFlowInterface;
-  inventoryFlow: InventoryFlowInterface;
+  cartFlow: CartFlowInterface;
   loginFlow: LoginFlowInterface;
 };
