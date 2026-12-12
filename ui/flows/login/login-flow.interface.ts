@@ -1,5 +1,5 @@
-import { Credentials } from "../../domain/models/credentials";
-import { LoginError } from "../../domain/enums/enums";
+import { Credentials } from "../../../domain/models/credentials";
+import { LoginError } from "../../../domain/enums/enums";
 
 export interface LoginFlowInterface {
   attemptLogin(

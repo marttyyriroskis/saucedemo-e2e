@@ -1,7 +1,9 @@
-import { User } from "../../domain/models/user";
+import { User } from "../../../domain/models/user";
+import { OrderReceipt } from "../../../domain/models/order-receipt";
 
 export interface CheckoutFlowInterface {
-  placeOrder(user: User): Promise<void>;
+  cancelOrder(user: User): Promise<void>;
+  placeOrder(user: User): Promise<OrderReceipt>;
 
   /**
    * Removes an item from cart, asserts that the cart is empty, and checks that

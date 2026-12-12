@@ -1,24 +1,25 @@
 import { expect, Locator, Page } from "@playwright/test";
 import { InventoryFlowInterface } from "./inventory-flow.interface";
-import { CheckoutPage } from "../../pages/checkout/checkout-page";
+import { CartPage } from "../../pages/cart-page";
+import { Links } from "../../components/links";
 
 export class InventoryFlow implements InventoryFlowInterface {
-  private readonly checkoutPage: CheckoutPage;
+  private readonly cartPage: CartPage;
+  private readonly links: Links;
 
   private readonly addToCartButton: Locator;
   private readonly backToProductsButton: Locator;
   private readonly firstItemLink: Locator;
   private readonly itemPrice: Locator;
-  private readonly shoppingCartLink: Locator;
 
   constructor(private readonly page: Page) {
-    this.checkoutPage = new CheckoutPage(this.page);
+    this.cartPage = new CartPage(this.page);
+    this.links = new Links(this.page);
 
     this.addToCartButton = this.page.getByTestId("add-to-cart");
     this.backToProductsButton = this.page.getByTestId("back-to-products");
     this.firstItemLink = this.page.getByTestId(/^item-\d+-title-link$/).first();
     this.itemPrice = this.page.getByTestId("inventory-item-price");
-    this.shoppingCartLink = this.page.getByTestId("shopping-cart-link");
   }
 
   async addFirstItemToCart(): Promise<void> {
@@ -29,8 +30,12 @@ export class InventoryFlow implements InventoryFlowInterface {
     const price = await this.itemPrice.textContent();
 
     await this.addToCartButton.click();
-    await this.shoppingCartLink.click();
+    await this.links.navigateToShoppingCart();
 
-    await this.checkoutPage.validateCartContents(price);
+    await this.cartPage.validateCartContents(price);
+  }
+
+  async getCartContents(): Promise<string> {
+    return this.cartPage.getCartContents();
   }
 }

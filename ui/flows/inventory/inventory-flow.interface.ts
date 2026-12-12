@@ -4,4 +4,5 @@ export interface InventoryFlowInterface {
    * that the item's price and quantity are correct.
    */
   addFirstItemToCart(): Promise<void>;
+  getCartContents(): Promise<string>;
 }

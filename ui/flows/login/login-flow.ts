@@ -1,7 +1,7 @@
 import { Page, Locator, expect } from "@playwright/test";
 import { LoginFlowInterface } from "./login-flow.interface";
-import { Credentials } from "../../domain/models/credentials";
-import { LoginError } from "../../domain/enums/enums";
+import { Credentials } from "../../../domain/models/credentials";
+import { LoginError } from "../../../domain/enums/enums";
 
 export class LoginFlow implements LoginFlowInterface {
   private readonly errorMessage: Locator;
