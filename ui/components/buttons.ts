@@ -10,6 +10,7 @@ export class Buttons {
   private readonly continueShoppingButton: Locator;
   private readonly finishButton: Locator;
   private readonly generatePdfOrderButton: Locator;
+  private readonly loginButton: Locator;
   private readonly removeItemButton: Locator;
 
   constructor(private readonly page: Page) {
@@ -21,6 +22,7 @@ export class Buttons {
     this.continueShoppingButton = this.page.getByTestId("continue-shopping");
     this.finishButton = this.page.getByTestId("finish");
     this.generatePdfOrderButton = this.page.getByTestId("generate-pdf-order");
+    this.loginButton = this.page.getByTestId("login-button");
     this.removeItemButton = this.page.getByTestId(/^remove-/);
   }
 
@@ -53,10 +55,13 @@ export class Buttons {
       case Button.REMOVE_ITEM:
         await this.removeItemButton.click();
         break;
+      case Button.LOGIN:
+        await this.loginButton.click();
+        break;
     }
   }
 
-  async expectIsVisible(button: Button): Promise<boolean> {
+  async assertIsVisible(button: Button): Promise<boolean> {
     switch (button) {
       case Button.ADD_TO_CART:
         await expect(this.addToCartButton).toBeVisible();
@@ -84,6 +89,9 @@ export class Buttons {
         return true;
       case Button.REMOVE_ITEM:
         await expect(this.removeItemButton).toBeVisible();
+        return true;
+      case Button.LOGIN:
+        await expect(this.loginButton).toBeVisible();
         return true;
     }
   }

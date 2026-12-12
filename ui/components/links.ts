@@ -19,7 +19,7 @@ export class Links {
     switch (link) {
       case Link.FIRST_ITEM:
         await this.firstItemLink.click();
-        await this.buttons.expectIsVisible(Button.ADD_TO_CART);
+        await this.buttons.assertIsVisible(Button.ADD_TO_CART);
 
         break;
       case Link.SHOPPING_CART:

@@ -7,13 +7,20 @@ export enum Button {
   CONTINUE_SHOPPING = "continue-shopping-button",
   FINISH = "finish-button",
   GENERATE_PDF_ORDER = "generate-pdf-order-button",
+  LOGIN = "login-button",
   REMOVE_ITEM = "remove-item-button",
+}
+
+export enum Container {
+  INVENTORY = "inventory",
 }
 
 export enum InputField {
   FIRST_NAME = "firstName",
   LAST_NAME = "lastName",
+  PASSWORD = "password",
   POSTAL_CODE = "postalCode",
+  USERNAME = "username",
 }
 
 export enum Label {
@@ -27,6 +34,6 @@ export enum Link {
   SHOPPING_CART = "shopping-cart-link",
 }
 
-export enum LoginError {
+export enum ErrorMessage {
   LOCKED_OUT = "Epic sadface: Sorry, this user has been locked out.",
 }

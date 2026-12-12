@@ -25,7 +25,7 @@ export class CheckoutPage {
 
   async cancelOrder(): Promise<void> {
     await this.buttons.click(Button.CANCEL);
-    await this.buttons.expectIsVisible(Button.REMOVE_ITEM);
+    await this.buttons.assertIsVisible(Button.REMOVE_ITEM);
     await this.links.click(Link.SHOPPING_CART);
   }
 

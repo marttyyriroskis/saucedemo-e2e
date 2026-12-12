@@ -1,10 +1,8 @@
 import { Credentials } from "../../../domain/models/credentials";
-import { LoginError } from "../../../domain/enums/enums";
+import { ErrorMessage } from "../../../domain/enums/enums";
 
 export interface LoginFlowInterface {
-  attemptLogin(
-    badCredentials: Credentials,
-    expectedError: LoginError,
-  ): Promise<void>;
+  assertErrorIsVisible(error: ErrorMessage): Promise<void>;
+  assertLoginSuccessful(): Promise<void>;
   login(credentials: Credentials): Promise<void>;
 }
