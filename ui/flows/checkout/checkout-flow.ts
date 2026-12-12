@@ -3,6 +3,7 @@ import { CheckoutFlowInterface } from "./checkout-flow.interface";
 import { CartPage } from "../../pages/cart-page";
 import { User } from "../../../domain/models/user";
 import { CheckoutPage } from "../../pages/checkout-page";
+import { OrderReceipt } from "../../../domain/models/order-receipt";
 
 export class CheckoutFlow implements CheckoutFlowInterface {
   private readonly cartPage: CartPage;
@@ -14,18 +15,16 @@ export class CheckoutFlow implements CheckoutFlowInterface {
   }
 
   async cancelOrder(user: User): Promise<void> {
-    const subTotal = await this.cartPage.getCartContents();
-
     await this.cartPage.proceedToCheckout();
     await this.checkoutPage.fillCheckoutInformation(user);
     await this.checkoutPage.cancelOrder();
-    await this.cartPage.validateCartContents(subTotal);
   }
 
-  async placeOrder(user: User): Promise<void> {
+  async placeOrder(user: User): Promise<OrderReceipt> {
     await this.cartPage.proceedToCheckout();
     await this.checkoutPage.fillCheckoutInformation(user);
-    await this.checkoutPage.placeOrder(user);
+
+    return this.checkoutPage.placeOrderAndDownloadReceipt();
   }
 
   async removeFirstItemFromCart(): Promise<void> {

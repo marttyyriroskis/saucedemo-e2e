@@ -4,7 +4,7 @@ import { CartPage } from "../../pages/cart-page";
 import { Links } from "../../components/links";
 
 export class InventoryFlow implements InventoryFlowInterface {
-  private readonly checkoutPage: CartPage;
+  private readonly cartPage: CartPage;
   private readonly links: Links;
 
   private readonly addToCartButton: Locator;
@@ -13,7 +13,7 @@ export class InventoryFlow implements InventoryFlowInterface {
   private readonly itemPrice: Locator;
 
   constructor(private readonly page: Page) {
-    this.checkoutPage = new CartPage(this.page);
+    this.cartPage = new CartPage(this.page);
     this.links = new Links(this.page);
 
     this.addToCartButton = this.page.getByTestId("add-to-cart");
@@ -32,6 +32,10 @@ export class InventoryFlow implements InventoryFlowInterface {
     await this.addToCartButton.click();
     await this.links.navigateToShoppingCart();
 
-    await this.checkoutPage.validateCartContents(price);
+    await this.cartPage.validateCartContents(price);
+  }
+
+  async getCartContents(): Promise<string> {
+    return this.cartPage.getCartContents();
   }
 }

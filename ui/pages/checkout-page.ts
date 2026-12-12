@@ -5,6 +5,7 @@ import { User } from "../../domain/models/user";
 import { Buttons } from "../components/buttons";
 import { Links } from "../components/links";
 import { OrderTotal } from "../../domain/models/order-total";
+import { OrderReceipt } from "../../domain/models/order-receipt";
 import { Labels } from "../components/labels";
 import { PDFParse } from "pdf-parse";
 import { readFile } from "node:fs/promises";
@@ -24,7 +25,7 @@ export class CheckoutPage {
 
   async cancelOrder(): Promise<void> {
     await this.buttons.click(Button.CANCEL);
-    expect(this.buttons.isVisible(Button.REMOVE_ITEM)).toBeTruthy();
+    expect.soft(await this.buttons.isVisible(Button.REMOVE_ITEM)).toBeTruthy();
 
     await this.links.navigateToShoppingCart();
   }
@@ -37,7 +38,7 @@ export class CheckoutPage {
     await this.buttons.click(Button.CONTINUE);
   }
 
-  async placeOrder(user: User): Promise<void> {
+  async placeOrderAndDownloadReceipt(): Promise<OrderReceipt> {
     // TODO: Assert item name remains the same
     const orderTotal: OrderTotal = {
       subtotal: await this.getOrderAmount(Label.SUBTOTAL),
@@ -46,7 +47,10 @@ export class CheckoutPage {
     };
 
     await this.buttons.click(Button.FINISH);
-    await this.validateOrderReceipt(user, orderTotal);
+
+    const text = await this.downloadOrderReceipt();
+
+    return { orderTotal, text };
   }
 
   /**
@@ -65,13 +69,9 @@ export class CheckoutPage {
   }
 
   /**
-   * Downloads the Order Receipt PDF and validates that the user's information and
-   * order total remain unchanged.
+   * Downloads the Order Receipt PDF and returns its extracted text.
    */
-  private async validateOrderReceipt(
-    user: User,
-    orderTotal: OrderTotal,
-  ): Promise<void> {
+  private async downloadOrderReceipt(): Promise<string> {
     const [download] = await Promise.all([
       this.page.waitForEvent("download"),
       this.buttons.click(Button.GENERATE_PDF_ORDER),
@@ -83,13 +83,7 @@ export class CheckoutPage {
 
     try {
       const { text } = await pdfParser.getText();
-
-      expect(text).toContain(user.firstName);
-      expect(text).toContain(user.lastName);
-      expect(text).toContain(user.postalCode);
-      expect(text).toContain(orderTotal.subtotal);
-      expect(text).toContain(orderTotal.tax);
-      expect(text).toContain(orderTotal.total);
+      return text;
     } finally {
       await pdfParser.destroy();
     }

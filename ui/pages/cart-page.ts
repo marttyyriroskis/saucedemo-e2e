@@ -20,9 +20,13 @@ export class CartPage {
     await expect(this.itemQuantity).not.toBeVisible();
   }
 
-  async getCartContents(): Promise<string | null> {
+  async getCartContents(): Promise<string> {
     // TODO: Fetch item name
     const price = await this.itemPrice.textContent();
+
+    if (price === null) {
+      throw new Error("Cart is empty");
+    }
 
     return price;
   }
@@ -34,10 +38,6 @@ export class CartPage {
   async removeFirstItemFromCart(): Promise<void> {
     await this.buttons.click(Button.REMOVE_ITEM);
     await this.assertCartIsEmpty();
-
-    await this.buttons.click(Button.CONTINUE_SHOPPING);
-
-    expect(this.buttons.isVisible(Button.ADD_TO_CART)).toBeTruthy();
   }
 
   async validateCartContents(expectedPrice: string | null): Promise<void> {
