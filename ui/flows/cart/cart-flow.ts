@@ -2,6 +2,7 @@ import { Page } from "@playwright/test";
 import { CartFlowInterface } from "./cart-flow.interface";
 import { CartPage } from "../../pages/cart-page";
 import { InventoryPage } from "../../pages/inventory-page";
+import { ItemDetails } from "../../../domain/models/item-details";
 
 export class CartFlow implements CartFlowInterface {
   private readonly cartPage: CartPage;
@@ -12,21 +13,29 @@ export class CartFlow implements CartFlowInterface {
     this.inventoryPage = new InventoryPage(this.page);
   }
 
-  async addFirstItemToCart(): Promise<string> {
+  async addFirstItemToCart(): Promise<ItemDetails> {
     await this.inventoryPage.navigateToFirstItem();
 
-    const inventoryItemPrice = await this.inventoryPage.getItemDetails();
+    const itemDetails = await this.inventoryPage.getItemDetails();
 
     await this.inventoryPage.addFirstItemToCart();
 
-    return inventoryItemPrice;
+    return itemDetails;
   }
 
-  async getCartContents(): Promise<string> {
+  async assertCartIsEmpty(): Promise<void> {
+    await this.cartPage.assertCartIsEmpty();
+  }
+
+  async getCartContents(): Promise<ItemDetails> {
     return this.cartPage.getCartContents();
   }
 
   async removeFirstItemFromCart(): Promise<void> {
     await this.cartPage.removeFirstItemFromCart();
+  }
+
+  async validateCartContents(expectedContents: ItemDetails): Promise<void> {
+    await this.cartPage.validateCartContents(expectedContents);
   }
 }

@@ -1,4 +1,4 @@
-import { expect, Page } from "@playwright/test";
+import { Page } from "@playwright/test";
 import { InputFields } from "../components/input-fields";
 import { Button, InputField, Label, Link } from "../../domain/enums/enums";
 import { User } from "../../domain/models/user";
@@ -38,7 +38,6 @@ export class CheckoutPage {
   }
 
   async placeOrderAndDownloadReceipt(): Promise<OrderReceipt> {
-    // TODO: Assert item name remains the same
     const orderTotal: OrderTotal = {
       subtotal: await this.getOrderAmount(Label.SUBTOTAL),
       tax: await this.getOrderAmount(Label.TAX),

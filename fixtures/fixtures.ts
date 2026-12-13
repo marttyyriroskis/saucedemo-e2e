@@ -22,9 +22,10 @@ fixtures.beforeEach(async ({ page }) => {
 
 fixtures.afterEach(async ({ page }) => {
   const menuButton = page.locator("#react-burger-menu-btn");
+  const resetSidebarLink = page.getByTestId("reset-sidebar-link");
 
   if (await menuButton.isVisible()) {
     await menuButton.click();
-    await page.getByTestId("reset-sidebar-link").click();
+    await resetSidebarLink.click();
   }
 });
