@@ -25,8 +25,6 @@ With this in mind, the final test cases are (in order of risk):
 5. Attempt log in with locked-out user
 6. Cancel an order
 
-This risk assessment is further enforced by numbering the tests by execution order, thus making the highest-risk tests run first.
-
 ## Implementation
 
 Tests cover the scenarios mentioned above by performing the action and then asserting the correct outcome:
@@ -38,4 +36,4 @@ Tests cover the scenarios mentioned above by performing the action and then asse
 - A locked-out login attempt displays an error
 - Cancelling an order returns user to cart with its contents unchanged
 
-In addition to functional aspects, non-functional aspects were taken into account for effectiveness and maintainability. The tests use three architectural layers (`flow`, `page`, and `component`) so that no method or locator is mentioned twice. Locators use the `data-test` attribute, and Playwright's waiting behavior is used intead of fixed sleeps.
+In addition to functional aspects, non-functional aspects were taken into account for effectiveness and maintainability. The tests use three architectural layers (`flow`, `page`, and `component`) so that selectors are centralized and their responsibilities clearly separated. Locators use the `data-test` attribute, and Playwright's waiting behavior is used instead of fixed sleeps.

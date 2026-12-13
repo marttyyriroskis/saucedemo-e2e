@@ -58,7 +58,7 @@ npx playwright install chromium
 npx playwright test
 ```
 
-Tests run headlessly in Chromium, ordered by risk. Playwright prints results to the terminal and retains a trace under `test-results/` when a test fails.
+Tests run headlessly in Chromium. Playwright prints results to the terminal and retains a trace under `test-results/` when a test fails.
 
 The test architecture and coverage approach are described in the [test design document](docs/test_design.md).
 
