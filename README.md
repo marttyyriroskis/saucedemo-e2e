@@ -38,6 +38,8 @@ End-to-end tests for the core user journey on [SauceDemo](https://www.saucedemo.
 
 - [Node.js](https://nodejs.org/en/download) version `v26.13.1` or higher
   - npm version `12.2.3` or higher
+- (Optional) [Git](https://git-scm.com/)
+- (Optional) An IDE, e.g. [VS Code](https://code.visualstudio.com/)
 
 ### Setup
 
