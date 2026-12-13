@@ -24,6 +24,9 @@ export enum InputField {
 }
 
 export enum Label {
+  ITEM_NAME = "inventory-item-name",
+  ITEM_PRICE = "inventory-item-price",
+  ITEM_QUANTITY = "item-quantity",
   SUBTOTAL = "subtotal-label",
   TAX = "tax-label",
   TOTAL = "total-label",

@@ -1,19 +1,19 @@
-import { Locator, Page } from "@playwright/test";
+import { Page } from "@playwright/test";
 import { Links } from "../components/links";
-import { Button, Link } from "../../domain/enums/enums";
+import { Button, Label, Link } from "../../domain/enums/enums";
 import { Buttons } from "../components/buttons";
+import { ItemDetails } from "../../domain/models/item-details";
+import { Labels } from "../components/labels";
 
 export class InventoryPage {
   private readonly buttons: Buttons;
+  private readonly labels: Labels;
   private readonly links: Links;
-
-  private readonly itemPrice: Locator;
 
   constructor(private readonly page: Page) {
     this.buttons = new Buttons(this.page);
+    this.labels = new Labels(this.page);
     this.links = new Links(this.page);
-
-    this.itemPrice = this.page.getByTestId("inventory-item-price");
   }
 
   async addFirstItemToCart(): Promise<void> {
@@ -21,15 +21,14 @@ export class InventoryPage {
     await this.links.click(Link.SHOPPING_CART);
   }
 
-  async getItemDetails(): Promise<string> {
-    // TODO: Fetch item name
-    const price = await this.itemPrice.first().textContent();
+  async getItemDetails(): Promise<ItemDetails> {
+    const itemDetails: ItemDetails = {
+      name: await this.labels.getTextContent(Label.ITEM_NAME),
+      price: await this.labels.getTextContent(Label.ITEM_PRICE),
+      quantity: "1", // Assuming the quantity is always 1 when adding the first item to the cart
+    };
 
-    if (price === null) {
-      throw new Error("Item price not found");
-    }
-
-    return price;
+    return itemDetails;
   }
 
   async navigateToFirstItem(): Promise<void> {

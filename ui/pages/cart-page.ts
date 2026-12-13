@@ -1,34 +1,30 @@
-import { expect, Locator, Page } from "@playwright/test";
+import { expect, Page } from "@playwright/test";
 import { Buttons } from "../components/buttons";
-import { Button } from "../../domain/enums/enums";
+import { Button, Label } from "../../domain/enums/enums";
+import { Labels } from "../components/labels";
+import { ItemDetails } from "../../domain/models/item-details";
 
 export class CartPage {
   private readonly buttons: Buttons;
-
-  private readonly itemPrice: Locator;
-  private readonly itemQuantity: Locator;
+  private readonly labels: Labels;
 
   constructor(private readonly page: Page) {
     this.buttons = new Buttons(this.page);
-
-    this.itemPrice = this.page.getByTestId("inventory-item-price");
-    this.itemQuantity = this.page.getByTestId("item-quantity");
+    this.labels = new Labels(this.page);
   }
 
   async assertCartIsEmpty(): Promise<void> {
-    await expect(this.itemPrice).not.toBeVisible();
-    await expect(this.itemQuantity).not.toBeVisible();
+    await this.labels.assertCartIsEmpty();
   }
 
-  async getCartContents(): Promise<string> {
-    // TODO: Fetch item name
-    const price = await this.itemPrice.first().textContent();
+  async getCartContents(): Promise<ItemDetails> {
+    const cartContents: ItemDetails = {
+      name: await this.labels.getTextContent(Label.ITEM_NAME),
+      price: await this.labels.getTextContent(Label.ITEM_PRICE),
+      quantity: await this.labels.getTextContent(Label.ITEM_QUANTITY),
+    };
 
-    if (price === null) {
-      throw new Error("Cart is empty");
-    }
-
-    return price;
+    return cartContents;
   }
 
   async proceedToCheckout(): Promise<void> {
@@ -37,19 +33,13 @@ export class CartPage {
 
   async removeFirstItemFromCart(): Promise<void> {
     await this.buttons.click(Button.REMOVE_ITEM);
-    await this.assertCartIsEmpty();
   }
 
-  async validateCartContents(expectedPrice: string | null): Promise<void> {
-    // TODO: Assert item name remains the same
-    const price = await this.itemPrice.first().textContent();
-    const normalizedExpectedPrice = expectedPrice
-      ?.replace("Item total:", "")
-      .trim();
+  async validateCartContents(expectedContents: ItemDetails): Promise<void> {
+    const actualContents = await this.getCartContents();
 
-    expect(price).toEqual(normalizedExpectedPrice);
-
-    const quantity = await this.itemQuantity.textContent();
-    expect(quantity).toEqual("1");
+    expect(actualContents.name).toEqual(expectedContents.name);
+    expect(actualContents.price).toEqual(expectedContents.price);
+    expect(actualContents.quantity).toEqual(expectedContents.quantity);
   }
 }
