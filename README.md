@@ -4,7 +4,7 @@
 
 # Saucedemo E2E Test Suite
 
-TODO: Document the exact commands required to set up and run the test suite in a clean environment. One-command run.
+End-to-end tests for the core user journey on [SauceDemo](https://www.saucedemo.com).
 
 ## Built With
 
@@ -22,12 +22,11 @@ TODO: Document the exact commands required to set up and run the test suite in a
       <a href="#getting-started">Getting Started</a>
       <ul>
         <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
+        <li><a href="#setup">Setup</a></li>
       </ul>
     </li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
+    <li><a href="#run-tests">Run Tests</a></li>
+    <li><a href="#project-structure">Project Structure</a></li>
   </ol>
 </details>
 
@@ -35,68 +34,47 @@ TODO: Document the exact commands required to set up and run the test suite in a
 
 ## Getting Started
 
-This is an example of how you may give instructions on setting up your project locally.
-To get a local copy up and running follow these simple example steps.
-
 ### Prerequisites
 
-This is an example of how to list things you need to use the software and how to install them.
+- [Node.js](https://nodejs.org/en/download) version `v26.13.1` or higher
+  - npm version `12.2.3` or higher
 
-- npm
-  ```sh
-  npm install npm@latest -g
-  ```
+### Setup
 
-### Installation
+Install the project dependencies and Playwright's Chromium browser:
 
-1. Get a free API Key at [https://example.com](https://example.com)
-2. Clone the repo
-   ```sh
-   git clone https://github.com/github_username/repo_name.git
-   ```
-3. Install NPM packages
-   ```sh
-   npm install
-   ```
-4. Enter your API in `config.js`
-   ```js
-   const API_KEY = "ENTER YOUR API";
-   ```
-5. Change git remote url to avoid accidental pushes to base project
-   ```sh
-   git remote set-url origin github_username/repo_name
-   git remote -v # confirm the changes
-   ```
+```bash
+npm ci
+npx playwright install chromium
+```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- USAGE EXAMPLES -->
+<!-- RUN TESTS -->
 
-## Usage
+## Run Tests
 
-Use this space to show useful examples of how a project can be used. Additional screenshots, code examples and demos work well in this space. You may also link to more resources.
+```bash
+npx playwright test
+```
 
-_For more examples, please refer to the [Documentation](https://example.com)_.
+Tests run headlessly in Chromium, ordered by risk. Playwright prints results to the terminal and retains a trace under `test-results/` when a test fails.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- CONTACT -->
-
-## Contact
-
-Your Name - [LinkedIn](https://linkedin.com) - email@email.com
-
-Project Link: [https://github.com/github_username/repo_name](https://github.com/github_username/repo_name)
+The test architecture and coverage approach are described in the [test design document](docs/test_design.md).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- ACKNOWLEDGMENTS -->
+<!-- PROJECT STRUCTURE -->
 
-## Acknowledgments
+## Project Structure
 
-- [](<>)
-- [](<>)
-- [](<>)
+- `tests/` — end-to-end scenarios
+- `fixtures/` — shared Playwright fixtures for the test flows
+- `ui/flows/` — user-level workflows
+- `ui/pages/` — page interactions
+- `ui/components/` — reusable UI elements and locators
+- `domain/` — test data and domain models
+- `docs/` — test design and AI usage notes
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
